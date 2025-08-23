@@ -14,4 +14,9 @@ class ProductRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Product::class);
     }
+
+    public function findOneByCode(string $productCode): ?Product
+    {
+        return $this->findOneBy(['productCode' => $productCode]);
+    }
 }
