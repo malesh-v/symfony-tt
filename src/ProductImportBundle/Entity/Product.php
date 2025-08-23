@@ -35,6 +35,19 @@ class Product
     #[ORM\Column(name: 'stmTimestamp', type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     private DateTimeInterface $timestamp;
 
+    #[ORM\Column(
+        name: 'decPrice',
+        type: 'decimal',
+        precision: 10,
+        scale: 2,
+        nullable: false,
+        options: ['default' => 0]
+    )]
+    private string $price = '0.00';
+
+    #[ORM\Column(name: 'intStock', type: 'integer', nullable: false, options: ['default' => 0])]
+    private int $stock = 0;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -108,6 +121,30 @@ class Product
     public function setTimestamp(DateTimeInterface $timestamp): self
     {
         $this->timestamp = $timestamp;
+
+        return $this;
+    }
+
+    public function getPrice(): string
+    {
+        return $this->price;
+    }
+
+    public function setPrice(string $price): self
+    {
+        $this->price = $price;
+
+        return $this;
+    }
+
+    public function getStock(): int
+    {
+        return $this->stock;
+    }
+
+    public function setStock(int $stock): self
+    {
+        $this->stock = $stock;
 
         return $this;
     }
