@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Reader;
+namespace App\Reader;
 
-use App\ProductImportBundle\Contract\ProductReaderInterface;
-use App\ProductImportBundle\Dto\ProductDto;
-use App\ProductImportBundle\Exception\ProductReaderException;
+use App\Contract\ProductReaderInterface;
+use App\Dto\ProductDto;
+use App\Exception\ProductReaderException;
 use Generator;
 use League\Csv\Reader;
 use League\Csv\Statement;
@@ -115,7 +115,6 @@ final readonly class CsvProductReader implements ProductReaderInterface
         $reader->setHeaderOffset(0);
         $reader->setDelimiter($this->delimiter);
         $reader->skipEmptyRecords();
-        $reader->setInputBOM(Reader::BOM_UTF8);
 
         return $reader;
     }

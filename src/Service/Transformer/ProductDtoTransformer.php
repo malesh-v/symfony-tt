@@ -2,14 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Service\Transformer;
+namespace App\Service\Transformer;
 
-use App\ProductImportBundle\Dto\ProductDto;
-use App\ProductImportBundle\Entity\Product;
-use DateTimeImmutable;
+use App\Dto\ProductDto;
+use App\Entity\Product;
 use InvalidArgumentException;
 
-final class ProductDtoTransformer
+final class ProductDtoTransformer implements ProductDtoTransformerInterface
 {
     /**
      * @throws InvalidArgumentException
@@ -32,7 +31,7 @@ final class ProductDtoTransformer
         $val = strtolower(trim($dto->discontinued));
         $discontinued = in_array($val, ['1', 'yes', 'true', 'y'], true);
         if ($discontinued) {
-            $product->setDiscontinuedAt(new DateTimeImmutable());
+            $product->setDiscontinuedAt(new \DateTime());
         }
 
         return $product;

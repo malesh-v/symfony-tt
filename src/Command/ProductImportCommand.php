@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Command;
+namespace App\Command;
 
-use App\ProductImportBundle\Service\ProductImporter;
+use App\Contract\ProductImporterInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -19,7 +20,8 @@ use Throwable;
 final class ProductImportCommand extends Command
 {
     public function __construct(
-        private readonly ProductImporter $productImporter,
+        private readonly ProductImporterInterface $productImporter,
+        private readonly LoggerInterface $logger,
         ?string $name = null
     ) {
         parent::__construct($name);
@@ -43,12 +45,12 @@ final class ProductImportCommand extends Command
         try {
             $report = $this->productImporter->import($dryRun);
 
-            $output->writeln("<info>✅ Import finished.</info>");
-            $output->writeln("Processed: {$report->totalProcessed}");
-            $output->writeln("Inserted: {$report->insertedItems}");
-            $output->writeln("Updated: {$report->updatedItems}");
-            $output->writeln("Skipped: {$report->skippedItemsCount}");
-            $output->writeln("Failed: {$report->failedItemsCount}");
+            $output->writeln("\nDetails:");
+            $output->writeln("- Processed: {$report->totalProcessed}");
+            $output->writeln("- Inserted: {$report->insertedItems}");
+            $output->writeln("- Updated: {$report->updatedItems}");
+            $output->writeln("- Skipped: {$report->skippedItemsCount}");
+            $output->writeln("- Failed: {$report->failedItemsCount}");
 
             if ($report->skippedItemsCount > 0) {
                 $output->writeln("\n<comment>Skipped items:</comment>");
@@ -64,9 +66,16 @@ final class ProductImportCommand extends Command
                 }
             }
         } catch (Throwable $e) {
+            $this->logger->critical('Critical error during import', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
             $output->writeln("<error>❌ Import failed: {$e->getMessage()}</error>");
+
             return Command::FAILURE;
         }
+
+        $output->writeln("\n<info>✅ Import finished.</info>");
 
         return Command::SUCCESS;
     }

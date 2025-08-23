@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Repository;
+namespace App\Repository;
 
-use App\ProductImportBundle\Entity\Product;
+use App\Entity\Product;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

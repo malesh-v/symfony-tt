@@ -2,25 +2,26 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Service;
+namespace App\Service\Importer;
 
-use App\ProductImportBundle\Contract\ProductReaderInterface;
-use App\ProductImportBundle\Dto\ImportReportDto;
-use App\ProductImportBundle\Repository\ProductRepository;
-use App\ProductImportBundle\Service\Checker\ProductDtoRulesChecker;
-use App\ProductImportBundle\Service\Transformer\ProductDtoTransformer;
+use App\Contract\ProductImporterInterface;
+use App\Contract\ProductReaderInterface;
+use App\Dto\ImportReportDto;
+use App\Repository\ProductRepository;
+use App\Service\Checker\ProductDtoRulesCheckerInterface;
+use App\Service\Transformer\ProductDtoTransformerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
 use Throwable;
 
-final readonly class ProductImporter
+final readonly class DoctrineProductImporter implements ProductImporterInterface
 {
     public function __construct(
-        private ProductReaderInterface $productReader,
-        private ProductDtoRulesChecker $productDtoRulesChecker,
-        private ProductRepository      $repository,
-        private ProductDtoTransformer  $transformer,
-        private EntityManagerInterface $entityManager,
+        private ProductReaderInterface          $productReader,
+        private ProductDtoRulesCheckerInterface $productDtoRulesChecker,
+        private ProductRepository               $repository,
+        private ProductDtoTransformerInterface  $transformer,
+        private EntityManagerInterface          $entityManager,
     ) {
     }
 

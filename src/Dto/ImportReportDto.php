@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Dto;
+namespace App\Dto;
 
 final class ImportReportDto
 {

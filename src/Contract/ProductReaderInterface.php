@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Contract;
+namespace App\Contract;
 
-use App\ProductImportBundle\Dto\ProductDto;
-use App\ProductImportBundle\Exception\ProductReaderException;
+use App\Dto\ProductDto;
+use App\Exception\ProductReaderException;
 use Generator;
 
 interface ProductReaderInterface

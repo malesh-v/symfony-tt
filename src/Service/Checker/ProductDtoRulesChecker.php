@@ -2,16 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\ProductImportBundle\Service\Checker;
+namespace App\Service\Checker;
 
-use App\ProductImportBundle\Dto\ProductDto;
+use App\Dto\ProductDto;
 
-final class ProductDtoRulesChecker
+final class ProductDtoRulesChecker implements ProductDtoRulesCheckerInterface
 {
-    public function __construct()
-    {
-    }
-
     public function check(ProductDto $dto): ?string
     {
         $price = (float) str_replace(',', '.', $dto->price);

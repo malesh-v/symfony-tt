@@ -25,13 +25,6 @@ doctrine:
                 prefix: 'App\Entity'
                 alias: App
 
-            ProductImportBundle:
-              is_bundle: false
-              type: attribute
-              dir: '%kernel.project_dir%/src/ProductImportBundle/Entity'
-              prefix: 'App\ProductImportBundle\Entity'
-              alias: ProductImportBundle
-
         controller_resolver:
             auto_mapping: false
 
