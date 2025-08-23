@@ -15,7 +15,7 @@ use Throwable;
 final readonly class CsvProductReader implements ProductReaderInterface
 {
     private const DEFAULT_DELIMITER = ',';
-    private const DEFAULT_PATH_TO_FILE = 'var/product/source.csv';
+    private const DEFAULT_PATH_TO_FILE = 'var/import/product/stock.csv';
 
     /**
      * Constructor uses class constants as default values.

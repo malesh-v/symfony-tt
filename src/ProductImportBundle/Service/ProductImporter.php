@@ -11,11 +11,10 @@ use App\ProductImportBundle\Service\Checker\ProductDtoRulesChecker;
 use App\ProductImportBundle\Service\Transformer\ProductDtoTransformer;
 use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
+use Throwable;
 
 final readonly class ProductImporter
 {
-    private const BATCH_SIZE = 50;
-
     public function __construct(
         private ProductReaderInterface $productReader,
         private ProductDtoRulesChecker $productDtoRulesChecker,
@@ -29,9 +28,8 @@ final readonly class ProductImporter
     {
         $report = new ImportReportDto();
 
-        $counter = 0;
         foreach ($this->productReader->read() as $dto) {
-            $report->processed++;
+            $report->totalProcessed++;
 
             if ($reason = $this->productDtoRulesChecker->check($dto)) {
                 $report->addSkip($dto->productCode, $reason);
@@ -39,7 +37,6 @@ final readonly class ProductImporter
             }
 
             $existing = $this->repository->findOneByCode($dto->productCode);
-
             try {
                 $product = $this->transformer->transform($dto, $existing);
             } catch (InvalidArgumentException $e) {
@@ -47,26 +44,40 @@ final readonly class ProductImporter
                 continue;
             }
 
-            if ($existing) {
-                $report->updated++;
-            } else {
-                $this->entityManager->persist($product);
-                $report->inserted++;
-            }
-
-            // Batch flush to avoid memory issues
-            if (!$testMode && ++$counter % self::BATCH_SIZE === 0) {
-                $this->entityManager->flush();
+            try {
+                $this->persistProduct($product, $testMode, $existing);
+                $this->incrementReportCounters($report, !$existing);
+            } catch (Throwable $e) {
+                $report->addFail($dto->productCode, $e->getMessage());
                 $this->entityManager->clear();
+                continue;
             }
-        }
-
-        // Final flush for remaining products
-        if (!$testMode) {
-            $this->entityManager->flush();
-            $this->entityManager->clear();
         }
 
         return $report;
+    }
+
+    private function persistProduct(object $product, bool $testMode, ?object $existing): void
+    {
+        if ($testMode) {
+            return;
+        }
+
+        if (!$existing) {
+            $this->entityManager->persist($product);
+        }
+
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+    }
+
+    private function incrementReportCounters(ImportReportDto $report, bool $isNewProduct): void
+    {
+        if ($isNewProduct) {
+            $report->insertedItems++;
+            return;
+        }
+
+        $report->updatedItems++;
     }
 }

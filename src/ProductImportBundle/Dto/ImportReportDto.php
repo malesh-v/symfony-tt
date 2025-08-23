@@ -6,27 +6,27 @@ namespace App\ProductImportBundle\Dto;
 
 final class ImportReportDto
 {
-    public int $processed = 0;
-    public int $inserted  = 0;
-    public int $updated   = 0;
-    public int $skipped   = 0;
-    public int $failed    = 0;
+    public int $totalProcessed = 0;
+    public int $insertedItems  = 0;
+    public int $updatedItems   = 0;
+    public int $skippedItemsCount = 0;
+    public int $failedItemsCount  = 0;
 
     /** @var array<string> */
-    public array $skipReasons = [];
+    public array $skippedItemToReasonMap = [];
 
     /** @var array<string> */
-    public array $failReasons = [];
+    public array $failedItemToReasonMap = [];
 
     public function addSkip(string $productCode, string $reason): void
     {
-        $this->skipReasons[$productCode] = $reason;
-        $this->skipped++;
+        $this->skippedItemToReasonMap[$productCode] = $reason;
+        $this->skippedItemsCount++;
     }
 
     public function addFail(string $productCode, string $reason): void
     {
-        $this->failReasons[$productCode] = $reason;
-        $this->failed++;
+        $this->failedItemToReasonMap[$productCode] = $reason;
+        $this->failedItemsCount++;
     }
 }
