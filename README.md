@@ -37,3 +37,22 @@ CREATE TABLE tblProductData (
 ```
 DATABASE_URL="mysql://db_user:db_password@127.0.0.1:3306/importTest"
 ```
+
+### When the task is done:
+1) After configuring the database, run the Doctrine migrations to update the table structure. This will create any additional columns and adjustments needed for the import.
+```
+bin/console doctrine:migration:migrate
+```
+2) Copy provided csv file into specified folder by
+```
+cp stock.csv var/import/product.csv
+```
+   The default path can be overridden in CsvProductReader via DI.
+3) Run import command:
+```
+bin/console product:import
+```
+or in "test mode"
+```
+bin/console product:import --dry-run
+```
