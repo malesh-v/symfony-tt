@@ -2,6 +2,9 @@
 
 This project provides a command-line mechanism to import product data from a CSV file (or other sources) into a MySQL database table.
 
+### More details you can see in file *Task.md*
+### Example of file to import *stock.csv*
+
 ---
 
 ## Setup
